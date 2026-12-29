@@ -18,3 +18,4 @@
 
 - `research-depth`: adapted from `vtrivedy/skills` (`skills/research-depth`, branch `main`), stored as plain files without upstream Git metadata.
 - `courseware-pptx-studio`: locally authored reusable courseware specification, generation, and dual-engine QA skill.
+- `feishu-workflow`: lightweight unified router skill wrapping upstream `larksuite/cli` (`@larksuite/cli`) embedded agent skills on demand without vendoring binaries or local credentials.

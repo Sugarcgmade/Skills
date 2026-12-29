@@ -6,7 +6,7 @@
 
 **English** | [简体中文](./README.zh-CN.md)
 
-[![Skills](https://img.shields.io/badge/Skills-2-1B4F72?style=flat-square)](#skills-catalog)
+[![Skills](https://img.shields.io/badge/Skills-3-1B4F72?style=flat-square)](#skills-catalog)
 [![Format](https://img.shields.io/badge/Spec-SKILL.md-2E86C1?style=flat-square)](#repository-structure)
 [![Python](https://img.shields.io/badge/Helper_CLI-Python_3.10+-3776AB?style=flat-square)](#courseware-pptx-studio)
 [![QA](https://img.shields.io/badge/Slide_QA-PowerPoint_%2B_WPS-0F766E?style=flat-square)](#courseware-pptx-studio)
@@ -24,6 +24,7 @@ Each skill in this repository lives in its own top-level directory (`<skill-name
 | Skill | Focus | Key Capabilities | Entry |
 | :--- | :--- | :--- | :--- |
 | **`courseware-pptx-studio`** | Academic & technical slide engineering | Dual-mode spec builder & 4-stage gated PPTX pipeline (`python-pptx` + native OMML + programmatic diagrams) with PowerPoint + WPS pixel-level overflow QA | [`SKILL.md`](./courseware-pptx-studio/SKILL.md) |
+| **`feishu-workflow`** | Feishu / Lark full-domain automation | Lightweight single-entry router over official `@larksuite/cli` (`larksuite/cli`) that loads all 25 embedded `lark-*` module docs on demand with auth & exit-10 safety gates | [`SKILL.md`](./feishu-workflow/SKILL.md) |
 | **`research-depth`** | Deep technical investigation | Single-direction research methodology: locate the real boundary via literature/patents, test falsifiable hypotheses, and report only verified advances | [`SKILL.md`](./research-depth/SKILL.md) |
 
 ---
@@ -76,6 +77,17 @@ python courseware-pptx-studio/scripts/slide_qa.py contact-sheet --png-dir qa/ren
 ```
 
 </details>
+
+---
+
+### `feishu-workflow`
+
+A compact single-entry router for operating Feishu / Lark via the official [`larksuite/cli`](https://github.com/larksuite/cli) (`@larksuite/cli`), avoiding prompt bloat from installing 25+ separate `lark-*` skills:
+- **On-demand embedded docs** — routes tasks across calendar, tasks, IM, Docs/Wiki/Drive, Base, Sheets/Slides, Mail, Meetings/Minutes, Approvals, OKR, Contacts, and Spark apps via `lark-cli skills read lark-<module>`.
+- **Safety & auth guardrails** — enforces `--as user` vs `--as bot` separation, verbatim URL + `lark-cli auth qrcode` authorization, JSON `ok == true` checks, relative-path rules, and exit-code `10` high-risk confirmation gates.
+- **Zero vendored secrets/binaries** — relies on your local `lark-cli` installation on `PATH` and keeps credentials outside the repository.
+
+> Built to pair with upstream [`larksuite/cli`](https://github.com/larksuite/cli). See [`feishu-workflow/SKILL.md`](./feishu-workflow/SKILL.md).
 
 ---
 
@@ -136,6 +148,8 @@ Skills/
 │   ├── assets/                         # Bilingual architecture overview visuals
 │   ├── references/                     # 5 progressive-disclosure spec & QA modules
 │   └── scripts/                        # omml_helper.py + slide_qa.py CLI
+├── feishu-workflow/
+│   └── SKILL.md                        # Unified Feishu/Lark router for @larksuite/cli
 └── research-depth/
     └── SKILL.md                        # Deep single-direction research workflow
 ```

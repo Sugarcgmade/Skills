@@ -6,7 +6,7 @@
 
 [English](./README.md) | **简体中文**
 
-[![Skills](https://img.shields.io/badge/Skills-2-1B4F72?style=flat-square)](#技能目录)
+[![Skills](https://img.shields.io/badge/Skills-3-1B4F72?style=flat-square)](#技能目录)
 [![Format](https://img.shields.io/badge/规范-SKILL.md-2E86C1?style=flat-square)](#仓库结构)
 [![Python](https://img.shields.io/badge/辅助工具-Python_3.10+-3776AB?style=flat-square)](#courseware-pptx-studio)
 [![QA](https://img.shields.io/badge/课件质检-PowerPoint_%2B_WPS-0F766E?style=flat-square)](#courseware-pptx-studio)
@@ -24,6 +24,7 @@
 | Skill | 适用场景 | 核心能力 | 入口 |
 | :--- | :--- | :--- | :--- |
 | **`courseware-pptx-studio`** | 高校课程与专业教学 PPTX 工程化交付 | 双模式工作流：可复用规范构建/迭代加固 + 四阶段门控 `python-pptx` / 原生 OMML / 代码配图生产 + PowerPoint & WPS 双端像素级防溢出质检 | [`SKILL.md`](./courseware-pptx-studio/SKILL.md) |
+| **`feishu-workflow`** | 飞书 / Lark 全业务域自动化 | 基于官方 `@larksuite/cli`（`larksuite/cli`）的轻量单入口路由：按需加载内嵌的 25 个 `lark-*` 模块文档，内置认证与高风险确认护栏 | [`SKILL.md`](./feishu-workflow/SKILL.md) |
 | **`research-depth`** | 深度技术调研与科研探索 | 单方向深挖方法论：先通过文献与专利锁定真实前沿边界，围绕可证伪假设层层推进，仅汇报有证据支撑的实质推进 | [`SKILL.md`](./research-depth/SKILL.md) |
 
 ---
@@ -76,6 +77,17 @@ python courseware-pptx-studio/scripts/slide_qa.py contact-sheet --png-dir qa/ren
 ```
 
 </details>
+
+---
+
+### `feishu-workflow`
+
+面向飞书 / Lark 全业务域操作的轻量单入口 Skill，基于官方 [`larksuite/cli`](https://github.com/larksuite/cli)（`@larksuite/cli`）构建，避免在 Agent 提示词中平铺 25+ 个 `lark-*` Skill 造成上下文膨胀：
+- **按需读取官方内嵌文档** — 通过 `lark-cli skills read lark-<module>` 实时加载与本地 CLI 版本同步的官方文档，覆盖日历、任务、消息、云文档/知识库/云空间、多维表格、表格/幻灯片、邮箱、会议妙记、审批、考勤、OKR、通讯录与妙搭应用。
+- **认证与高风险安全护栏** — 强制区分 `--as user` / `--as bot` 身份、原样转发授权 URL 并配 `lark-cli auth qrcode` 二维码、按 JSON `ok == true` 判成败、限制相对路径，并将退出码 `10` 视为高风险人工确认门禁。
+- **零私钥与零二进制入库** — 仅依赖本地 `PATH` 中的 `lark-cli`，不在仓库中存放任何凭证、二维码或 `node_modules`。
+
+> 配套上游官方工具 [`larksuite/cli`](https://github.com/larksuite/cli) 使用，详见 [`feishu-workflow/SKILL.md`](./feishu-workflow/SKILL.md)。
 
 ---
 
@@ -136,6 +148,8 @@ Skills/
 │   ├── assets/                         # 中英文架构总览图
 │   ├── references/                     # 5 份渐进式规范与质检模块
 │   └── scripts/                        # omml_helper.py + slide_qa.py CLI
+├── feishu-workflow/
+│   └── SKILL.md                        # 基于 @larksuite/cli 的统一飞书/Lark 路由
 └── research-depth/
     └── SKILL.md                        # 深度单向研究工作流
 ```
