@@ -4,6 +4,8 @@
 
 **Curated, self-contained skills for AI coding and research agents.**
 
+**English** | [简体中文](./README.zh-CN.md)
+
 [![Skills](https://img.shields.io/badge/Skills-2-1B4F72?style=flat-square)](#skills-catalog)
 [![Format](https://img.shields.io/badge/Spec-SKILL.md-2E86C1?style=flat-square)](#repository-structure)
 [![Python](https://img.shields.io/badge/Helper_CLI-Python_3.10+-3776AB?style=flat-square)](#courseware-pptx-studio)
@@ -126,11 +128,12 @@ cp -R ./Skills/courseware-pptx-studio ~/.agents/skills/
 ```text
 Skills/
 ├── AGENTS.md                           # Workspace governance & publishing rules
-├── README.md                           # Repository overview & installation guide
+├── README.md                           # Repository overview (English)
+├── README.zh-CN.md                     # Repository overview (Simplified Chinese)
 ├── .gitignore                          # Excludes Python bytecode & OS metadata
 ├── courseware-pptx-studio/
 │   ├── SKILL.md                        # Dual-mode workflow entry & quick router
-│   ├── assets/                         # Architecture overview visual for docs
+│   ├── assets/                         # Bilingual architecture overview visuals
 │   ├── references/                     # 5 progressive-disclosure spec & QA modules
 │   └── scripts/                        # omml_helper.py + slide_qa.py CLI
 └── research-depth/
